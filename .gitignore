@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results/results_quick.csv
+.venv/
+venv/
+.env
+*.lic
+gurobi.lic
+.DS_Store
