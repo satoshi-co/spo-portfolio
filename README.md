@@ -46,14 +46,14 @@
 ```bash
 pip install -r requirements.txt
 python -m src.checks                 # 実装の自己チェック（OK 1〜5）
-jupyter notebook notebooks/demo.ipynb  # デモ（4並列で約1分、直列でも数分）
-python -m src.run_experiment --quick # 動作確認（約1分）
-python -m src.run_experiment         # 全条件（数時間）→ results/results.csv。途中再開可
+jupyter notebook notebooks/demo.ipynb  # デモ（4並列で約1分。実測は手元のPCで47秒、2コアのクラウドで4秒）
+python -m src.run_experiment --quick # 動作確認（2コアのクラウドで約6秒）
+python -m src.run_experiment         # 全条件（2コアのクラウドで約6分）→ results/results.csv。途中再開可
 python -m src.plot                   # 図を作り直す
 ```
 - Python 3.10 以上を想定（開発は 3.14）。ルートで実行する。
 - `gurobipy` を pip で入れると、変数・制約が2000個までの制限付きライセンスが付く。このモデルは変数が40個なので、ライセンス登録なしで動く。
-- 本実験の `results.csv` は別環境（オンライン）で生成した。同じコードを手元で再実行すると、ランダムフォレストの値が 1e-4 程度ずれることがある（ライブラリのバージョン差と考えている）。
+- 本実験の `results.csv` と `results/mse_vs_regret.csv` は、同じ別環境（オンライン、Python 3.13、scikit-learn 1.9.1）で生成した。手元で再実行すると、ランダムフォレストの値だけがずれることがある（次数8・ノイズ0.5・100件の5シード平均で、正規化リグレットが約0.007）。ライブラリのバージョン差と考えているが、未検証。
 
 ## 構成
 ```
